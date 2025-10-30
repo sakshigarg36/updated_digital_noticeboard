@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events & Activities – Digital Noticeboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f9f9f9;
+    background-image: url("texture-5054172_1920.jpg");
+      background-repeat: no-repeat;
+      background-size: 1736px 1058px;
+    }
+
+    header {
+      background-color:#96cffa;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+      color:rgb(34, 34, 121);
+      /* color: #333; */
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .event-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .event-item {
+      background-color: #fff;
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .event-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-name {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .event-date {
+      font-size: 0.95em;
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .event-description {
+      margin: 10px 0 0 0;
+    }
+
+    .view-btn {
+      padding: 8px 15px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .view-btn:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Events & Activities</h1>
+  </header>
+
+  <main>
+    <ul id="events" class="event-list">
+      <!-- Event items will be inserted here -->
+    </ul>
+  </main>
+
+  <footer>
+    &copy; 2025 Digital Noticeboard
+  </footer>
+
+  <script>
+    // Example data of events. In real scenario, fetch from server.
+    const events = [
+      {
+        name: "Annual Sports Day",
+        date: "2025-11-15",
+        description: "A fun-filled day with track and field events, tug of war, relay races, and more.",
+        link: "events/sports_day_2025.pdf"
+      },
+      {
+        name: "Science Exhibition",
+        date: "2025-12-05",
+        description: "Students showcase their science projects and models.",
+        link: "events/science_exhibition_2025.pdf"
+      },
+      {
+        name: "Cultural Fest",
+        date: "2025-12-20",
+        description: "Dance, music, drama – join us for a celebration of our student talent!",
+        link: "events/cultural_fest_2025.pdf"
+      }
+    ];
+
+    const eventList = document.getElementById("events");
+
+    events.forEach(ev => {
+      const li = document.createElement("li");
+      li.className = "event-item";
+
+      const detailsDiv = document.createElement("div");
+      detailsDiv.className = "event-details";
+
+      const nameEl = document.createElement("p");
+      nameEl.className = "event-name";
+      nameEl.textContent = ev.name;
+
+      const dateEl = document.createElement("p");
+      dateEl.className = "event-date";
+      dateEl.textContent = ev.date;
+
+      const descEl = document.createElement("p");
+      descEl.className = "event-description";
+      descEl.textContent = ev.description;
+
+      detailsDiv.appendChild(nameEl);
+      detailsDiv.appendChild(dateEl);
+      detailsDiv.appendChild(descEl);
+
+      const btn = document.createElement("a");
+      btn.className = "view-btn";
+      btn.href = ev.link;
+      btn.target = "_blank";
+      btn.textContent = "View Details";
+
+      li.appendChild(detailsDiv);
+      li.appendChild(btn);
+
+      eventList.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>

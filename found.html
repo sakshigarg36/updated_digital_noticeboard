@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost & Found – Digital Noticeboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f9f9f9;
+        background-image: url("texture-5054172_1920.jpg");
+      background-repeat: no-repeat;
+      background-size: 1736px 1058px;
+    }
+
+    header {
+      background-color: #96cffa;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+      color:rgb(34, 34, 121);
+      
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .lost-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .lost-item {
+      background-color: #fff;
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .lost-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-name {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .item-status {
+      font-size: 0.95em;
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .item-description {
+      margin: 10px 0 0 0;
+    }
+
+    .view-btn {
+      padding: 8px 15px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .view-btn:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lost & Found Items</h1>
+  </header>
+
+  <main>
+    <ul id="lostItems" class="lost-list">
+      <!-- Lost items will show up here -->
+    </ul>
+  </main>
+
+  <footer>
+    &copy; 2025 Digital Noticeboard
+  </footer>
+
+  <script>
+    // Example data for lost & found items. In real life, fetch this from server/API.
+    const items = [
+      {
+        name: "Black Backpack",
+        status: "Lost",
+        description: "A black backpack with university logo, lost near library.",
+        link: "lostfound/black_backpack.jpg"
+      },
+      {
+        name: "Silver Wristwatch",
+        status: "Found",
+        description: "Found near cafeteria. Silver color, leather strap.",
+        link: "lostfound/silver_watch.jpg"
+      },
+      {
+        name: "ID Card - John Doe",
+        status: "Lost",
+        description: "Student ID card belonging to John Doe, lost in classroom block A.",
+        link: "lostfound/silver_watch.jpg"
+      }
+    ];
+
+    const list = document.getElementById("lostItems");
+
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "lost-item";
+
+      const details = document.createElement("div");
+      details.className = "lost-details";
+
+      const nameEl = document.createElement("p");
+      nameEl.className = "item-name";
+      nameEl.textContent = item.name;
+
+      const statusEl = document.createElement("p");
+      statusEl.className = "item-status";
+      statusEl.textContent = `Status: ${item.status}`;
+
+      const descEl = document.createElement("p");
+      descEl.className = "item-description";
+      descEl.textContent = item.description;
+
+      details.appendChild(nameEl);
+      details.appendChild(statusEl);
+      details.appendChild(descEl);
+
+      li.appendChild(details);
+
+      if (item.link) {
+        const btn = document.createElement("a");
+        btn.className = "view-btn";
+        btn.href = item.link;
+        btn.target = "_blank";
+        btn.textContent = "View Item";
+        li.appendChild(btn);
+      }
+
+      list.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>

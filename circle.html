@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Circulars </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: url("texture-5054172_1920.jpg");
+      background-repeat: no-repeat;
+      background-size: 1736px 1058px;
+    }
+    header {
+      background-color: #96cffa;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+      color:rgb(34, 34, 121);
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      /* background-image: url("1.jfif"); */
+    }
+
+    .circular-list {
+      list-style: none;
+      padding: 0;
+      position:absolute;
+      width: 60em;
+      left:200px;
+    }
+
+    .circular-item {
+      background-color: #fafafa;
+      margin: 10px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .circular-item a {
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .circular-item a:hover {
+      text-decoration: underline;
+    }
+
+    .date {
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    footer {
+      background-color: #000;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Available Circulars</h1>
+  </header>
+
+  <main>
+    <ul id="circulars" class="circular-list">
+      <!-- Circular items will be injected here by JavaScript -->
+    </ul>
+  </main>
+
+  <footer>
+    &copy; 2025 Digital Noticeboard
+  </footer>
+
+  <script>
+    // Example list of circulars. In real life, you'd fetch this data from a server.
+    const circulars = [
+      { name: "Holiday Notice – December 2025", file: "circulars/holiday_dec2025.pdf", date: "2025-12-01" },
+      { name: "Exam Schedule January 2026", file: "circulars/exam_schedule_jan2026.pdf", date: "2025-11-25" },
+      { name: "New Library Rules", file: "circulars/library_rules.pdf", date: "2025-11-18" },
+      { name: "New Library Rules", file: "circulars/library_rules.pdf", date: "2025-11-18" },
+      { name: "New Library Rules", file: "circulars/library_rules.pdf", date: "2025-11-18" },
+      { name: "New Library Rules", file: "circulars/library_rules.pdf", date: "2025-11-18" },
+    ];
+
+    const list = document.getElementById("circulars");
+
+    circulars.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "circular-item";
+
+      const title = document.createElement("a");
+      title.href = item.file;
+      title.target = "_blank";  // opens in new tab
+      title.textContent = item.name;
+
+      const date = document.createElement("span");
+      date.className = "date";
+      date.textContent = item.date;
+
+      li.appendChild(title);
+      li.appendChild(date);
+
+      list.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
